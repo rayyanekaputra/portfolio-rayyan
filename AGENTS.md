@@ -11,7 +11,7 @@ bun run build    # static build to ./dist
 bun run preview  # serve the build
 ```
 
-Use bun, not npm. `bun.lock` is the lockfile that counts, and `package-lock.json` is an old leftover. There are no tests, linter, or formatter. To check a change, run `bun run build` and look at the page in the dev server.
+Use bun, not npm. `bun.lock` is the lockfile that counts, and `package-lock.json` is an old leftover. There are no tests, linter, or formatter. To check a change, run `bun run build` and look at the page in the dev server. On the owner's Linux machine (repo on `/mnt/Megatown`), bun isn't installed in the agent shell; `npx astro build` builds the same output.
 
 ## Layout
 
@@ -67,7 +67,8 @@ public/                       fonts, photos/frame01-08.png, icons/, favicons, og
 - Fonts: `@font-face` uses a plain `url()` with no `format('truetype')`. An earlier bug came from that format hint.
 - The `<script>` in `index.astro` has `//@ts-nocheck`, and some of its comments are in Indonesian or Makassarese. Keep them.
 - `README.md` is still the default Astro starter text.
-- Social links appear twice in `index.astro`: once in the mobile overlay and once in the `Navbar` `navs` prop. Update both.
+- Social links appear twice in `index.astro`: once in the mobile overlay and once in the `Navbar` `navs` prop. Update both. Current order: .linkedin, .instagram, .github, .dribbble, .x.
+- The repo lives on a mounted drive that sets every file to `777`, so `git status` lists nearly every file as modified with zero line changes. Those are mode-only; check with `git -c core.fileMode=false diff --stat` before assuming real changes.
 - Edit the meta description and OG text in `Layout.astro`.
 
 ## Workflow
