@@ -38,7 +38,7 @@ import Grain from "../components/Grain.astro";
       row-gap: 16px
     ul
       flex-direction: column
-  .clients-row
+  .projects-row, .clients-row
     display: flex
     flex-direction: row
     column-gap: 40px
@@ -102,6 +102,8 @@ import Grain from "../components/Grain.astro";
     <div class="bottom-row">
       <Certification />
       <Jobs />
+    </div>
+    <div class="projects-row">
       <Projects />
     </div>
     <div class="clients-row">
@@ -292,7 +294,7 @@ import Grain from "../components/Grain.astro";
     //MASUKKAN PROJECT
     .add(projectItemsEl, {
       opacity: 1,
-      delay: stagger(100, staggerRhythm),
+      delay: stagger(50, staggerRhythm), // list panjang (20) -> gap lebih kecil biar intro tidak kelamaan
       ease: "inOutExpo",
       onComplete: () => {
         projectItemsEl.forEach((projectItemEl) => {

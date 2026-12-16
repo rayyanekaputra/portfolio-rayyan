@@ -1,23 +1,62 @@
 ---
+// format: "+ project / category / note." -> split ke 3 kolom (sama kayak Clients.astro)
 const projects = {
+    "+ jujurdongo / threat hunting / imphnen hackathon.":"https://github.com/rayyanekaputra/jujurdongo",
+    "+ honeypot-unhas / security / cbr2 research.":"https://github.com/rayyanekaputra/honeypot-unhas",
+    "+ skripsi-malicious-traffics / security / thesis.":"https://github.com/rayyanekaputra/skripsi-malicious-traffics-unhas",
+    "+ sembunyika / security / open-sourced.":"https://github.com/rayyanekaputra/sembunyika",
+    "+ parnoka / privacy / open-sourced.":"https://github.com/rayyanekaputra/parnoka",
+    "+ tutuptutupi / data masking / open-sourced.":"https://github.com/rayyanekaputra/tutuptutupi",
+    "+ logski / linux / open-sourced.":"https://github.com/rayyanekaputra/logski",
+    "+ liatliat / networking / open-sourced.":"https://github.com/rayyanekaputra/liatliat",
+    "+ printer-laknat / windows / open-sourced.":"https://github.com/rayyanekaputra/printer-laknat",
+    "+ filesharing-laknat / windows / open-sourced.":"https://github.com/rayyanekaputra/filesharing-laknat",
+    "+ kembarki / automation / open-sourced.":"https://github.com/rayyanekaputra/kembarki",
+    "+ maukago / linux / open-sourced.":"https://github.com/rayyanekaputra/maukago",
+    "+ maukavinegarmcp / linux / open-sourced.":"https://github.com/rayyanekaputra/maukavinegarmcp",
+    "+ mintadulesteam / linux / open-sourced.":"https://github.com/rayyanekaputra/mintadulesteam",
+    "+ scriffle / canvas / sector hackathon 2026.":"https://github.com/rayyanekaputra/scriffle",
+    "+ fotomoko / canvas / open-sourced.":"https://github.com/rayyanekaputra/fotomoko",
     "+ strukfoto / canvas / open-sourced.":"https://strukfoto.rayyanekaputra.com",
-    "+ keepkeep / canvas / open-sourced.":"https://keepkeep.rayyanekaputra.com",
-    "+ scriffle / automation / sector hackathon 2026.":"",
-    "+ liatliat / networking / open-sourced.":"https://github.com/rayyanekaputra/liatliat"
-    };
+    "+ stickerkanmi / canvas / open-sourced.":"https://github.com/rayyanekaputra/stickerkanmi",
+    "+ keepkeep / canvas / open-sourced.":"https://github.com/rayyanekaputra/keepkeep",
+    "+ chronicle watches / web design / open-sourced.":"https://github.com/rayyanekaputra/chronicle-watch-collections"
+};
 ---
+
+<style lang="sass">
+  ul
+    display: flex
+    flex-direction: column
+    width: 100%
+  li
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    width: 100%
+  li p
+    justify-self: start
+  p:nth-child(2)
+    text-align: left
+  p:nth-child(3)
+    text-align: right
+    justify-self: end
+</style>
 
 <p class="project-title transparent">project experience:</p>
 <ul>
-    {Object.entries(projects).map(([projectName, projectLink]) => (
-        <li class="project-item transparent">
-            {projectLink ? (
-                <a href={projectLink} target="_blank" rel="noopener noreferrer">
-                    <p>{projectName}</p>
-                </a>
-            ) : (
-                <p>{projectName}</p>
-            )}
-        </li>
-    ))}
+    {Object.entries(projects).map(([projectName, projectLink]) => {
+        const [name, category, note] = projectName.replace(/\.$/, "").split(" / ");
+        // link cuma di teks, bukan di row --> background row tidak bisa diklik
+        // kolom 2 & 3 tabindex -1 biar tab cuma sekali per row
+        const linked = (text, i) => projectLink ? (
+            <a href={projectLink} target="_blank" rel="noopener noreferrer" tabindex={i ? -1 : undefined}>{text}</a>
+        ) : text;
+        return (
+            <li class="project-item transparent">
+                <p>{linked(name, 0)}</p>
+                <p>{linked(`/ ${category} /`, 1)}</p>
+                <p>{linked(note, 2)}</p>
+            </li>
+        );
+    })}
 </ul>
